@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyzexx - Smart Trading Platform</title>
+<style>
+body {margin:0; font-family: Arial, sans-serif; background:#000; color:#FFD700; line-height:1.6;}
+header {background:#111; padding:20px; text-align:center;}
+h1,h2,h3 {margin:5px 0;}
+nav {background:#111; padding:10px; text-align:center;}
+nav button {padding:10px 20px; margin:5px; border:none; border-radius:6px; background:#FFD700; color:#000; cursor:pointer; font-weight:bold;}
+section {padding:20px; border-bottom:1px solid #FFD700; max-width:1000px; margin:auto;}
+.box {background:#111; padding:15px; margin:10px 0; border-radius:8px; border:1px solid #FFD700;}
+.hidden {display:none;}
+input {padding:10px; margin:5px 0; width:90%; border-radius:6px; border:none; font-weight:bold;}
+button.submit {background:#FFD700; color:#000;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>CYZEXX.COM ga xush kelibsiz</h1>
+<p>SMART TRADING. REAL KNOWLEDGE.</p>
+</header>
+
+<nav>
+<button onclick="openSection('home')">Home</button>
+<button onclick="openSection('about')">Cyzexx nima?</button>
+<button onclick="openSection('trust')">Nima uchun ishonchli?</button>
+<button onclick="openSection('forWho')">Kimlar uchun?</button>
+<button onclick="openSection('education')">Education</button>
+<button onclick="openSection('liveMarket')">Live Market</button>
+<button onclick="openSection('community')">Community</button>
+<button onclick="openSection('disclaimer')">Disclaimer</button>
+<button onclick="openSection('vip')">VIP</button>
+</nav>
+
+<!-- Sections -->
+<section id="home" class="box">
+<h2>Home</h2>
+<p>CYZEXX.COM ga xush kelibsiz! SMART TRADING. REAL KNOWLEDGE.</p>
+<p>Trade — bu taxmin emas. Trade — bu tahlil, intizom va bilim.</p>
+</section>
+
+<section id="about" class="box hidden">
+<h2>Cyzexx nima?</h2>
+<p>Cyzexx — moliyaviy bozorlarda savdo qilishni o‘rganish, bozorni tushunish va ongli qaror qabul qilishga yordam beruvchi ta’lim va tahlil platformasi.</p>
+</section>
+
+<section id="trust" class="box hidden">
+<h2>Nima uchun ishonchli?</h2>
+<ul>
+<li>Halollik</li>
+<li>Bilim</li>
+<li>Uzoq muddatli fikrlash</li>
+</ul>
+</section>
+
+<section id="forWho" class="box hidden">
+<h2>Kimlar uchun?</h2>
+<ul>
+<li>Boshlovchilar</li>
+<li>O‘rta darajadagilar</li>
+<li>Trading bilan jiddiy shug‘ullanishni istovchilar</li>
+</ul>
+</section>
+
+<section id="education" class="box hidden">
+<h2>Education</h2>
+<ul>
+<li>Trading asoslari</li>
+<li>EMA 50 / 200</li>
+<li>Risk management</li>
+<li>Market Analysis</li>
+<li>Kunlik tahlillar</li>
+<li>Chart rasmlari</li>
+<li>Setup tushuntirish</li>
+</ul>
+</section>
+
+<section id="liveMarket" class="box hidden">
+<h2>Live Market</h2>
+<p>BTC / ETH narxi va real-time chartlar</p>
+<iframe src="https://s.tradingview.com/widgetembed/?symbol=BITSTAMP:BTCUSD&interval=D&theme=Dark&style=1" allowfullscreen style="width:100%; height:400px; border:0;"></iframe>
+</section>
+
+<section id="community" class="box hidden">
+<h2>Community</h2>
+<p>Telegram: @Cyzexx337</p>
+<p>Instagram: qisqa tahlillar</p>
+<p>Partners</p>
+<p><button onclick="window.open('https://www.bitget.com','_blank')">Trade on Bitget</button></p>
+<p>Referral link shu yerda bo‘ladi</p>
+</section>
+
+<section id="disclaimer" class="box hidden">
+<h2>Disclaimer / Moliyaviy xavfsizlik</h2>
+<p>Cyzexx — moliyaviy maslahat bermaydi. Saytda keltirilgan barcha ma’lumotlar ta’lim va tahlil maqsadida taqdim etiladi. Savdo qarorlari foydalanuvchining o‘z javobgarligidadir.</p>
+</section>
+
+<section id="vip" class="box hidden">
+<h2>VIP Bo‘lim</h2>
+<p>VIP login / parol demo:</p>
+<form onsubmit="return checkVIPLogin()">
+<input type="text" id="vipLogin" placeholder="Login">
+<input type="password" id="vipPass" placeholder="Parol">
+<button type="submit" class="submit">Kirish</button>
+</form>
+
+<div id="vipContent" class="hidden box">
+<h3>VIP Exclusive Content</h3>
+<ul>
+<li>Kunlik VIP tahlil (demo)</li>
+<li>Indicator strategiya namunalari</li>
+<li>VIP Chart (demo)</li>
+</ul>
+</div>
+
+<p>VIPga kirish uchun login/parolni admindan olasiz. Telegram faqat ko‘rsatish: @Cyzexx337</p>
+</section>
+
+<script>
+// Click-to-open sections
+function openSection(id){
+  const sections = ['home','about','trust','forWho','education','liveMarket','community','disclaimer','vip'];
+  sections.forEach(sec => document.getElementById(sec).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// VIP login check
+function checkVIPLogin(){
+  const login = document.getElementById('vipLogin').value;
+  const pass = document.getElementById('vipPass').value;
+  if(login==='cyzexxvip' && pass==='Cyzexx2026'){
+    document.getElementById('vipContent').classList.remove('hidden');
+    alert("VIP kontentga kirildi!");
+  } else {
+    alert("Login yoki parol xato!");
+  }
+  return false; // formni yubormaslik
+}
+</script>
+
+</body>
+</html>
